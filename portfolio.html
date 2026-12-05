@@ -2234,6 +2234,79 @@
 </section>
 
 <!-- FOOTER / CONTACT -->
+<section class="pg-section" id="posters-gallery">
+  <div class="pg-head">
+    <h2>Posters &amp; Thumbnails</h2>
+    <p>173 designs across 9 clients</p>
+  </div>
+  <div class="pg-filters" id="pgFilters"></div>
+  <div class="pg-grid" id="pgGrid"></div>
+  <div class="pg-more"><button id="pgMore">Load more</button></div>
+</section>
+<div class="pg-lightbox" id="pgLight" hidden><img alt=""></div>
+<style>
+.pg-section{padding:5rem 5%;background:var(--bg)}
+.pg-head{text-align:center;margin-bottom:2rem}
+.pg-head h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 .5rem}
+.pg-head p{color:var(--text-muted);margin:0}
+.pg-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:2rem}
+.pg-filter{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.15);padding:.5rem 1rem;border-radius:999px;cursor:pointer;font-size:.85rem}
+.pg-filter span{opacity:.6;margin-left:.3rem}
+.pg-filter.active,.pg-filter:hover{background:linear-gradient(90deg,var(--primary),var(--secondary));border-color:transparent;color:#fff}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
+.pg-card{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#1a1a1a}
+.pg-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.pg-card:hover img{transform:scale(1.06)}
+.pg-card .pg-tag{position:absolute;left:.5rem;bottom:.5rem;font-size:.7rem;background:rgba(0,0,0,.65);padding:.2rem .5rem;border-radius:6px;color:#fff}
+.pg-more{text-align:center;margin-top:2rem}
+.pg-more button{background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;border:0;padding:.7rem 1.6rem;border-radius:999px;cursor:pointer}
+.pg-more[hidden]{display:none}
+.pg-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:100001;padding:2rem;cursor:zoom-out}
+.pg-lightbox[hidden]{display:none}
+.pg-lightbox img{max-width:100%;max-height:100%;border-radius:10px}
+</style>
+<script>
+(function(){
+  var data={"Abm":["ABM--1","ABM--2","ABM--3","ABM--4","ABM--5","ABM--6","ABM--7","ABM--8","ABM--9","ABM--10","ABM--11","ABM--12","ABM--13","ABM--14","ABM--15","ABM--16","ABM--17","ABM--18","ABM--19","ABM--20","ABM--21","ABM--22","ABM--23","ABM--24","ABM--25","ABM--26","ABM--27"],
+  "GLOBAL_UMRAH":["Post_45","Post_46","Post_47"],
+  "Kamran_Electronics":["Kamran-Electronics--1","Kamran-Electronics--2","Kamran-Electronics--3","Kamran-Electronics--4","Kamran-Electronics--5"],
+  "Master_Windows":["Masters-Windows--1","Masters-Windows--2","Masters-Windows--3","Masters-Windows--4","Masters-Windows--5","Masters-Windows--6","Masters-Windows--7","Masters-Windows--8","Masters-Windows--9","Masters-Windows--10","Masters-Windows--11","Masters-Windows--12","Masters-Windows--13"],
+  "Mirror_Masters":["Mirros-Masters--1","Mirros-Masters--2","Mirros-Masters--3","Mirros-Masters--4","Mirros-Masters--5","Mirros-Masters--6","Mirros-Masters--7","Mirros-Masters--8"],
+  "Pins":["1","2","3","4","5","6","7","8","9","A--1","A--2","A--3","A--4","BMW-Poster","Buger-Pin","Burger-poster-01","Nike-Poster-2","Outfitters-1","PIN--1","PIN--2","Polo","Porche-me","SImple-Propety","Shirt-Temp-1","Shirt-Temp-2","Squid-Game","Untitled-1","Untitled-2","V","V2","Z","shawarmaa"],
+  "SARA":["Post_2","Post_3","Post_4","Post_5","Post_6","Post_7","Post_8","Post_9","Post_10","Post_11","Post_12","Post_13","Post_15","Post_16","Post_17","Post_38","Post_39","Post_40","Post_41","Post_42","Post_43","Post_44","Post_48","Post_49","Post_50","Post_51","Post_52","Post_53","Post_54","Post_55","Post_56","Post_68","Post_69","Post_70","SIT_Post_96","SIT_SM_POST_1","SIT_SM_POST_4"],
+  "Saudi_Airlines":["Post_14","Post_18","Post_19","Post_20","Post_21","Post_22","Post_23","Post_24","Post_25","Post_26","Post_27","Post_28","Post_29","Post_30","Post_31","Post_32","Post_33","Post_34","Post_35","Post_36","Post_37"],
+  "Yorsr":["Post_71","YAM_POST_3","YAM_POST_4","YAM_POST_6","YAM_POST_8","YAM_POST_12","YAM_POST_25","YAM_POST_28","YAM_POST_29","YAM_POST_30","YAM_POST_31","YAM_POST_32","YAM_POST_33","YAM_POST_35","YAM_POST_43","YAM_POST_45","YAM_POST_49","YAM_POST_50","YAM_POST_51","YAM_POST_57","YAM_POST_58","YAM_POST_59","YAM_POST_61","YAM_POST_63","YAM_POST_64","YAM_POST_65","YAM_POST_66"]};
+  var items=[];
+  Object.keys(data).forEach(function(c){ data[c].forEach(function(f){ items.push({c:c,f:f+'.webp'}); }); });
+  var PAGE=24, cur='all', shown=0;
+  var grid=document.getElementById('pgGrid'), more=document.getElementById('pgMore');
+  var filters=document.getElementById('pgFilters');
+  var light=document.getElementById('pgLight'), limg=light.querySelector('img');
+  function list(){ return cur==='all'? items : items.filter(function(i){return i.c===cur;}); }
+  function addFilter(label,key,n){ var b=document.createElement('button'); b.className='pg-filter'+(key===cur?' active':''); b.dataset.cat=key; b.innerHTML=label+' <span>'+n+'</span>'; b.addEventListener('click',function(){ cur=key; filters.querySelectorAll('.pg-filter').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); render(true); }); filters.appendChild(b); }
+  addFilter('All','all',items.length);
+  Object.keys(data).forEach(function(c){ addFilter(c.replace(/_/g,' '),c,data[c].length); });
+  function render(reset){
+    var arr=list();
+    if(reset){ grid.innerHTML=''; shown=0; }
+    var end=Math.min(arr.length, shown+PAGE);
+    for(var i=shown;i<end;i++){
+      var it=arr[i], d=document.createElement('div');
+      d.className='pg-card';
+      var src='posters/'+it.c+'/'+encodeURIComponent(it.f);
+      d.innerHTML='<img loading="lazy" decoding="async" src="'+src+'" alt=""><span class="pg-tag">'+it.c.replace(/_/g,' ')+'</span>';
+      d.dataset.src=src;
+      grid.appendChild(d);
+    }
+    shown=end;
+    more.hidden = shown>=arr.length;
+  }
+  more.addEventListener('click',function(){ render(false); });
+  grid.addEventListener('click',function(e){ var c=e.target.closest('.pg-card'); if(!c) return; limg.src=c.dataset.src; light.hidden=false; });
+  light.addEventListener('click',function(){ light.hidden=true; limg.removeAttribute('src'); });
+  render(true);
+})();
+</script>
 <footer id="contact">
   <div class="ft-glow"></div>
   <div class="ft-inner">
