@@ -25,7 +25,35 @@
     }, 400);
   })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
   <style>
+    /* Intro loader — "Welcome to / Talha Humayun" writing reveal */
+    #intro-loader {
+      position: fixed; inset: 0; z-index: 200000;
+      background: #0b0b0d;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.4rem; text-align: center; padding: 0 1rem;
+      transition: opacity .7s ease, visibility .7s;
+    }
+    #intro-loader.done { opacity: 0; visibility: hidden; }
+    #intro-loader .il-welcome {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff; font-size: clamp(1rem, 2.4vw, 1.35rem); letter-spacing: 4px; text-transform: uppercase;
+      opacity: 0; animation: ilFade .8s ease .15s forwards;
+    }
+    #intro-loader .il-name {
+      font-family: 'Dancing Script', cursive; font-weight: 700;
+      font-size: clamp(3.2rem, 11vw, 7.5rem); line-height: 1.1;
+      background: linear-gradient(45deg, #f39c12, #e74c3c);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      clip-path: inset(0 100% 0 0);
+      animation: ilWrite 1.9s cubic-bezier(.65,0,.35,1) .6s forwards;
+    }
+    @keyframes ilWrite { to { clip-path: inset(0 0 0 0); } }
+    @keyframes ilFade  { to { opacity: 1; } }
+  </style>
     :root {
       --primary: #f39c12;
       --secondary: #e74c3c;
@@ -1330,6 +1358,26 @@
   </style>
 </head>
 <body>
+  <div id="intro-loader" aria-hidden="true">
+    <div class="il-welcome">Welcome to</div>
+    <div class="il-name">Talha Humayun</div>
+  </div>
+  <script>
+  (function () {
+    var loader = document.getElementById('intro-loader');
+    if (!loader) return;
+    var hidden = false;
+    function hide() {
+      if (hidden) return;
+      hidden = true;
+      loader.classList.add('done');
+      setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 800);
+    }
+    if (document.readyState === 'complete') setTimeout(hide, 2600);
+    else window.addEventListener('load', function () { setTimeout(hide, 2600); });
+    setTimeout(hide, 4500); /* safety: never block the page */
+  })();
+  </script>
 
 <!-- HEADER -->
 <header>
