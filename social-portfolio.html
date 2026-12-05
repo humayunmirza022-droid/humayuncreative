@@ -275,113 +275,31 @@ nav#siteNav a{margin-left:0;padding:.7rem .9rem;width:100%;border-radius:8px}
 </section>
 
 <section class="portfolio-section">
-  <div class="portfolio-tabs"><button class="tab-btn active" onclick="filterCards('all', this)">All Work</button>
-    <button class="tab-btn" onclick="filterCards('socialmedia', this)">Social Media</button>
-    <button class="tab-btn" onclick="filterCards('carousel', this)">Carousel</button></div>
-  <div class="portfolio-grid">
-
-      <div class="portfolio-card" data-cat="socialmedia" onclick="openLightbox([&quot;Social Media/SM1_image1&quot;, &quot;Social Media/SM1_image2&quot;, &quot;Social Media/SM1_image3&quot;, &quot;Social Media/SM1_image4&quot;, &quot;Social Media/SM1_image5&quot;], &quot;SM_Name_1&quot;)">
-        <div class="portfolio-thumb">
-          <img src="Social Media/SMT1.jpg" data-base="Social Media/SMT1" onerror="tryImgExt(this)" alt="Social Media 1" loading="lazy" />
-          <div class="portfolio-fallback-thumb"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.9 13.98l2.1 2.52 3.1-3.99L18 17H6l2.9-3.02z"/></svg><span>SM_Name_1</span></div>
-          <span class="portfolio-badge">Social Media</span>
-          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
-        </div>
-        <div class="portfolio-info"><h4>SM_Name_1</h4><p>SM_Description_1</p></div>
-      </div>
-
-      <div class="portfolio-card" data-cat="socialmedia" onclick="openLightbox([&quot;Social Media/SM2_image1&quot;, &quot;Social Media/SM2_image2&quot;, &quot;Social Media/SM2_image3&quot;, &quot;Social Media/SM2_image4&quot;, &quot;Social Media/SM2_image5&quot;], &quot;SM_Name_2&quot;)">
-        <div class="portfolio-thumb">
-          <img src="Social Media/SMT2.jpg" data-base="Social Media/SMT2" onerror="tryImgExt(this)" alt="Social Media 2" loading="lazy" />
-          <div class="portfolio-fallback-thumb"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.9 13.98l2.1 2.52 3.1-3.99L18 17H6l2.9-3.02z"/></svg><span>SM_Name_2</span></div>
-          <span class="portfolio-badge">Social Media</span>
-          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
-        </div>
-        <div class="portfolio-info"><h4>SM_Name_2</h4><p>SM_Description_2</p></div>
-      </div>
-
-      <div class="portfolio-card" data-cat="socialmedia" onclick="openLightbox([&quot;Social Media/SM3_image1&quot;, &quot;Social Media/SM3_image2&quot;, &quot;Social Media/SM3_image3&quot;, &quot;Social Media/SM3_image4&quot;, &quot;Social Media/SM3_image5&quot;], &quot;SM_Name_3&quot;)">
-        <div class="portfolio-thumb">
-          <img src="Social Media/SMT3.jpg" data-base="Social Media/SMT3" onerror="tryImgExt(this)" alt="Social Media 3" loading="lazy" />
-          <div class="portfolio-fallback-thumb"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.9 13.98l2.1 2.52 3.1-3.99L18 17H6l2.9-3.02z"/></svg><span>SM_Name_3</span></div>
-          <span class="portfolio-badge">Social Media</span>
-          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
-        </div>
-        <div class="portfolio-info"><h4>SM_Name_3</h4><p>SM_Description_3</p></div>
-      </div>
-
-      <div class="portfolio-card" data-cat="socialmedia" onclick="openLightbox([&quot;Social Media/SM4_image1&quot;, &quot;Social Media/SM4_image2&quot;, &quot;Social Media/SM4_image3&quot;, &quot;Social Media/SM4_image4&quot;, &quot;Social Media/SM4_image5&quot;], &quot;SM_Name_4&quot;)">
-        <div class="portfolio-thumb">
-          <img src="Social Media/SMT4.jpg" data-base="Social Media/SMT4" onerror="tryImgExt(this)" alt="Social Media 4" loading="lazy" />
-          <div class="portfolio-fallback-thumb"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.9 13.98l2.1 2.52 3.1-3.99L18 17H6l2.9-3.02z"/></svg><span>SM_Name_4</span></div>
-          <span class="portfolio-badge">Social Media</span>
-          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
-        </div>
-        <div class="portfolio-info"><h4>SM_Name_4</h4><p>SM_Description_4</p></div>
-      </div>
-
-      <div class="portfolio-card" data-cat="socialmedia" onclick="openLightbox([&quot;Social Media/SM5_image1&quot;, &quot;Social Media/SM5_image2&quot;, &quot;Social Media/SM5_image3&quot;, &quot;Social Media/SM5_image4&quot;, &quot;Social Media/SM5_image5&quot;], &quot;SM_Name_5&quot;)">
-        <div class="portfolio-thumb">
-          <img src="Social Media/SMT5.jpg" data-base="Social Media/SMT5" onerror="tryImgExt(this)" alt="Social Media 5" loading="lazy" />
-          <div class="portfolio-fallback-thumb"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.9 13.98l2.1 2.52 3.1-3.99L18 17H6l2.9-3.02z"/></svg><span>SM_Name_5</span></div>
-          <span class="portfolio-badge">Social Media</span>
-          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
-        </div>
-        <div class="portfolio-info"><h4>SM_Name_5</h4><p>SM_Description_5</p></div>
-      </div>
-
-      <div class="portfolio-card" data-cat="carousel" onclick="openLightbox([&quot;Carousel/CR1_image1&quot;, &quot;Carousel/CR1_image2&quot;, &quot;Carousel/CR1_image3&quot;, &quot;Carousel/CR1_image4&quot;, &quot;Carousel/CR1_image5&quot;], &quot;CR_Name_1&quot;)">
-        <div class="portfolio-thumb">
-          <img src="Carousel/CRT1.jpg" data-base="Carousel/CRT1" onerror="tryImgExt(this)" alt="Carousel 1" loading="lazy" />
-          <div class="portfolio-fallback-thumb"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.9 13.98l2.1 2.52 3.1-3.99L18 17H6l2.9-3.02z"/></svg><span>CR_Name_1</span></div>
-          <span class="portfolio-badge">Carousel</span>
-          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
-        </div>
-        <div class="portfolio-info"><h4>CR_Name_1</h4><p>CR_Description_1</p></div>
-      </div>
-
-      <div class="portfolio-card" data-cat="carousel" onclick="openLightbox([&quot;Carousel/CR2_image1&quot;, &quot;Carousel/CR2_image2&quot;, &quot;Carousel/CR2_image3&quot;, &quot;Carousel/CR2_image4&quot;, &quot;Carousel/CR2_image5&quot;], &quot;CR_Name_2&quot;)">
-        <div class="portfolio-thumb">
-          <img src="Carousel/CRT2.jpg" data-base="Carousel/CRT2" onerror="tryImgExt(this)" alt="Carousel 2" loading="lazy" />
-          <div class="portfolio-fallback-thumb"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.9 13.98l2.1 2.52 3.1-3.99L18 17H6l2.9-3.02z"/></svg><span>CR_Name_2</span></div>
-          <span class="portfolio-badge">Carousel</span>
-          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
-        </div>
-        <div class="portfolio-info"><h4>CR_Name_2</h4><p>CR_Description_2</p></div>
-      </div>
-
-      <div class="portfolio-card" data-cat="carousel" onclick="openLightbox([&quot;Carousel/CR3_image1&quot;, &quot;Carousel/CR3_image2&quot;, &quot;Carousel/CR3_image3&quot;, &quot;Carousel/CR3_image4&quot;, &quot;Carousel/CR3_image5&quot;], &quot;CR_Name_3&quot;)">
-        <div class="portfolio-thumb">
-          <img src="Carousel/CRT3.jpg" data-base="Carousel/CRT3" onerror="tryImgExt(this)" alt="Carousel 3" loading="lazy" />
-          <div class="portfolio-fallback-thumb"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.9 13.98l2.1 2.52 3.1-3.99L18 17H6l2.9-3.02z"/></svg><span>CR_Name_3</span></div>
-          <span class="portfolio-badge">Carousel</span>
-          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
-        </div>
-        <div class="portfolio-info"><h4>CR_Name_3</h4><p>CR_Description_3</p></div>
-      </div>
-
-      <div class="portfolio-card" data-cat="carousel" onclick="openLightbox([&quot;Carousel/CR4_image1&quot;, &quot;Carousel/CR4_image2&quot;, &quot;Carousel/CR4_image3&quot;, &quot;Carousel/CR4_image4&quot;, &quot;Carousel/CR4_image5&quot;], &quot;CR_Name_4&quot;)">
-        <div class="portfolio-thumb">
-          <img src="Carousel/CRT4.jpg" data-base="Carousel/CRT4" onerror="tryImgExt(this)" alt="Carousel 4" loading="lazy" />
-          <div class="portfolio-fallback-thumb"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.9 13.98l2.1 2.52 3.1-3.99L18 17H6l2.9-3.02z"/></svg><span>CR_Name_4</span></div>
-          <span class="portfolio-badge">Carousel</span>
-          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
-        </div>
-        <div class="portfolio-info"><h4>CR_Name_4</h4><p>CR_Description_4</p></div>
-      </div>
-
-      <div class="portfolio-card" data-cat="carousel" onclick="openLightbox([&quot;Carousel/CR5_image1&quot;, &quot;Carousel/CR5_image2&quot;, &quot;Carousel/CR5_image3&quot;, &quot;Carousel/CR5_image4&quot;, &quot;Carousel/CR5_image5&quot;], &quot;CR_Name_5&quot;)">
-        <div class="portfolio-thumb">
-          <img src="Carousel/CRT5.jpg" data-base="Carousel/CRT5" onerror="tryImgExt(this)" alt="Carousel 5" loading="lazy" />
-          <div class="portfolio-fallback-thumb"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.9 13.98l2.1 2.52 3.1-3.99L18 17H6l2.9-3.02z"/></svg><span>CR_Name_5</span></div>
-          <span class="portfolio-badge">Carousel</span>
-          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
-        </div>
-        <div class="portfolio-info"><h4>CR_Name_5</h4><p>CR_Description_5</p></div>
-      </div>
-  </div>
+  <div class="portfolio-tabs" id="pgTabs"></div>
+  <div class="portfolio-grid" id="pgGrid"></div>
   <div class="portfolio-view-all"><a href="portfolio.html" class="btn va-btn back"><span class="va-text">Back to Home</span><span class="va-arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></div>
 </section>
+<script>
+(function(){
+  var data={"Abm":["ABM--1","ABM--2","ABM--3","ABM--4","ABM--5","ABM--6","ABM--7","ABM--8","ABM--9","ABM--10","ABM--11","ABM--12","ABM--13","ABM--14","ABM--15","ABM--16","ABM--17","ABM--18","ABM--19","ABM--20","ABM--21","ABM--22","ABM--23","ABM--24","ABM--25","ABM--26","ABM--27"],"GLOBAL_UMRAH":["Post_45","Post_46","Post_47"],"Kamran_Electronics":["Kamran-Electronics--1","Kamran-Electronics--2","Kamran-Electronics--3","Kamran-Electronics--4","Kamran-Electronics--5"],"Master_Windows":["Masters-Windows--1","Masters-Windows--2","Masters-Windows--3","Masters-Windows--4","Masters-Windows--5","Masters-Windows--6","Masters-Windows--7","Masters-Windows--8","Masters-Windows--9","Masters-Windows--10","Masters-Windows--11","Masters-Windows--12","Masters-Windows--13"],"Mirror_Masters":["Mirros-Masters--1","Mirros-Masters--2","Mirros-Masters--3","Mirros-Masters--4","Mirros-Masters--5","Mirros-Masters--6","Mirros-Masters--7","Mirros-Masters--8"],"Pins":["1","2","3","4","5","6","7","8","9","A--1","A--2","A--3","A--4","BMW-Poster","Buger-Pin","Burger-poster-01","Nike-Poster-2","Outfitters-1","PIN--1","PIN--2","Polo","Porche-me","SImple-Propety","Shirt-Temp-1","Shirt-Temp-2","Squid-Game","Untitled-1","Untitled-2","V","V2","Z","shawarmaa"],"SARA":["Post_2","Post_3","Post_4","Post_5","Post_6","Post_7","Post_8","Post_9","Post_10","Post_11","Post_12","Post_13","Post_15","Post_16","Post_17","Post_38","Post_39","Post_40","Post_41","Post_42","Post_43","Post_44","Post_48","Post_49","Post_50","Post_51","Post_52","Post_53","Post_54","Post_55","Post_56","Post_68","Post_69","Post_70","SIT_Post_96","SIT_SM_POST_1","SIT_SM_POST_4"],"Saudi_Airlines":["Post_14","Post_18","Post_19","Post_20","Post_21","Post_22","Post_23","Post_24","Post_25","Post_26","Post_27","Post_28","Post_29","Post_30","Post_31","Post_32","Post_33","Post_34","Post_35","Post_36","Post_37"],"Yorsr":["Post_71","YAM_POST_3","YAM_POST_4","YAM_POST_6","YAM_POST_8","YAM_POST_12","YAM_POST_25","YAM_POST_28","YAM_POST_29","YAM_POST_30","YAM_POST_31","YAM_POST_32","YAM_POST_33","YAM_POST_35","YAM_POST_43","YAM_POST_45","YAM_POST_49","YAM_POST_50","YAM_POST_51","YAM_POST_57","YAM_POST_58","YAM_POST_59","YAM_POST_61","YAM_POST_63","YAM_POST_64","YAM_POST_65","YAM_POST_66"]};
+  var names={"Abm":"ABM","GLOBAL_UMRAH":"Global Umrah","Kamran_Electronics":"Kamran Electronics","Master_Windows":"Master Windows","Mirror_Masters":"Mirror Masters","Pins":"Pins","SARA":"SARA","Saudi_Airlines":"Saudi Airlines","Yorsr":"Yorsr"};
+  var tabs=document.getElementById('pgTabs'), grid=document.getElementById('pgGrid');
+  function addTab(cat,label,active){ var b=document.createElement('button'); b.className='tab-btn'+(active?' active':''); b.textContent=label; b.onclick=function(){ filterCards(cat,b); }; tabs.appendChild(b); }
+  addTab('all','All Work',true);
+  Object.keys(data).forEach(function(c){ addTab(c,names[c]); });
+  Object.keys(data).forEach(function(c){
+    data[c].forEach(function(f,i){
+      var label=names[c]+' '+(i+1);
+      var card=document.createElement('div');
+      card.className='portfolio-card'; card.dataset.cat=c;
+      card.onclick=function(){ openLightbox(['posters/'+c+'/'+f], label); };
+      card.innerHTML='<div class="portfolio-thumb"><img src="posters/'+c+'/'+f+'.webp" alt="'+label+'" loading="lazy" decoding="async" /><span class="portfolio-badge">'+names[c]+'</span><div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div></div><div class="portfolio-info"><h4>'+label+'</h4><p>'+names[c]+'</p></div>';
+      grid.appendChild(card);
+    });
+  });
+})();
+</script>
+
 
 <div id="lightbox" onclick="closeLightbox()">
   <button id="lightbox-close" onclick="closeLightbox()" title="Close (Esc)">&#x2715;</button>
@@ -481,7 +399,7 @@ function filterCards(cat,btn){
 }
 /* Thumbnail extension fallback */
 window.tryImgExt=function(imgEl){
-  const exts=['jpg','jpeg','png'];
+  const EXTS=['webp','jpg','jpeg','png'];
   const base=imgEl.dataset.base;
   let idx=imgEl.dataset.extIdx?parseInt(imgEl.dataset.extIdx,10):0;
   idx++;
@@ -495,8 +413,8 @@ window.tryImgExt=function(imgEl){
   function sizeAt(v){const cw=viewport.clientWidth,ch=viewport.clientHeight;if(!natW||!natH||!cw||!ch)return null;const f=Math.min(cw/natW,ch/natH),fl=cw/natW,s=f+(fl-f)*(v/100);return{w:natW*s,h:natH*s}}
   function applySize(){const s=sizeAt(t);if(!s)return;img.style.width=s.w+'px';img.style.height=s.h+'px';img.classList.toggle('zoomed',t>0);cap.classList.toggle('hide',t>30);pctLabel.textContent=Math.round(t)+'%'}
   function setZoom(n,anim){t=Math.min(100,Math.max(0,n));slider.value=t;if(!anim)img.classList.add('no-transition');viewport.scrollTop=0;applySize();if(!anim)requestAnimationFrame(()=>img.classList.remove('no-transition'))}
-  const EXTS=['jpg','jpeg','png'];
-  function strip(p){const m=p.match(/^(.*)\.(jpg|jpeg|png)$/i);return m?m[1]:p}
+  const EXTS=['webp','jpg','jpeg','png'];
+  function strip(p){const m=p.match(/^(.*)\.(webp|jpg|jpeg|png)$/i);return m?m[1]:p}
   function loadImage(src){
     natW=0;natH=0;t=0;img.classList.add('no-transition');img.classList.remove('zoomed');slider.value=0;pctLabel.textContent='0%';viewport.scrollTop=0;
     const base=strip(src);let ei=0;
