@@ -83,8 +83,8 @@
       position: relative;
       min-height: 100vh;
       min-height: 100svh;
-      margin-top: calc(var(--header-h, 87px) * -1);
-      padding: var(--header-h, 87px) 5% 4.5rem;
+      margin-top: 0; /* hero starts below the header so the photo's head is not cut off */
+      padding: calc(var(--header-h, 87px) + 1rem) 5% 4.5rem;
       display: flex; align-items: center; gap: 4rem; flex-wrap: wrap;
       background:
         linear-gradient(90deg, rgba(18,18,18,0.80) 0%, rgba(18,18,18,0.45) 55%, rgba(18,18,18,0.20) 100%),
