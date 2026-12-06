@@ -1142,9 +1142,52 @@
       nav#siteNav.open { max-height: 400px; opacity: 1; }
       nav#siteNav a { margin-left: 0; padding: 0.7rem 0.9rem; width: 100%; border-radius: 8px; }
 
-      .hero { text-align: center; justify-content: center; padding-top: calc(var(--header-h, 70px) + 2rem); background: linear-gradient(180deg, rgba(18,18,18,0.65), rgba(18,18,18,0.65)), url('hero-bg.webp') center center / cover no-repeat, var(--bg); }
-      .hero-content { order: 1; }
-      .hero-photo-wrap { order: 2; }
+      /* Mobile / tablet hero: face on top, name + intro in a glass card below,
+         stats in a glass card at the bottom. Desktop/web layout is untouched. */
+      .hero {
+        text-align: center;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 0;
+        min-height: 100svh;
+        padding: calc(var(--header-h, 70px) + 0.5rem) 5% 2rem;
+        background:
+          linear-gradient(180deg, rgba(18,18,18,0.05) 0%, rgba(18,18,18,0.35) 40%, rgba(18,18,18,0.92) 78%, #121212 100%),
+          url('hero-bg.webp') center top / cover no-repeat,
+          var(--bg);
+      }
+      .hero-content {
+        order: 1;
+        flex: none;
+        width: 100%;
+        margin-top: 46vh;
+        padding: 1.4rem 1.2rem;
+        border-radius: 22px;
+        background: rgba(12,12,12,0.72);
+        border: 1px solid rgba(255,255,255,0.14);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+        box-sizing: border-box;
+      }
+      .hero-content h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+      .hero-content p { font-size: 1rem; margin: 1rem 0 1.6rem 0; max-width: none; }
+      .hero-photo-wrap {
+        order: 2;
+        flex: none;
+        width: 100%;
+        margin-top: 1.4rem;
+        align-items: stretch;
+      }
+      .hero-stats {
+        width: 100%;
+        max-width: none;
+        margin-top: 0;
+        margin-bottom: 0;
+        padding: 1rem 0.6rem;
+        gap: 0.6rem;
+      }
 
       /* Scroll cue collides with the photo blob and WhatsApp button on stacked
          mobile layout, so it's hidden here rather than repositioned. */
