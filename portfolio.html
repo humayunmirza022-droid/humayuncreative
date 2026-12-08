@@ -608,6 +608,20 @@
     .pcarousel-next { right: 0; }
     .pcarousel-viewport.dragging { cursor: grabbing; }
 
+
+    /* Storefront thumbnails: slow top-to-bottom scan of the full-length image.
+       Only object-position animates, so the card size never changes. */
+    #storefront .portfolio-thumb img,
+    .portfolio-card[data-cat="storefront"] .portfolio-thumb img {
+      object-fit: cover;
+      object-position: 50% 0%;
+      animation: sfScan 9s ease-in-out infinite alternate;
+    }
+    @keyframes sfScan { from { object-position: 50% 0%; } to { object-position: 50% 100%; } }
+    @media (prefers-reduced-motion: reduce) {
+      #storefront .portfolio-thumb img,
+      .portfolio-card[data-cat="storefront"] .portfolio-thumb img { animation: none; }
+    }
     .portfolio-view-all { text-align: center; margin-top: 3.5rem; }
     .portfolio-view-all .btn {
       display: inline-block;

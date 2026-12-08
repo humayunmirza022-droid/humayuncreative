@@ -351,6 +351,20 @@ nav#siteNav a{margin-left:0;padding:.7rem .9rem;width:100%;border-radius:8px}
       .nav-caret { display: none; }
       nav#siteNav a { margin-left: 0; padding: 0.7rem 0.9rem; width: 100%; border-radius: 8px; }
     }
+
+    /* Storefront thumbnails: slow top-to-bottom scan of the full-length image.
+       Only object-position animates, so the card size never changes. */
+    #storefront .portfolio-thumb img,
+    .portfolio-card[data-cat="storefront"] .portfolio-thumb img {
+      object-fit: cover;
+      object-position: 50% 0%;
+      animation: sfScan 9s ease-in-out infinite alternate;
+    }
+    @keyframes sfScan { from { object-position: 50% 0%; } to { object-position: 50% 100%; } }
+    @media (prefers-reduced-motion: reduce) {
+      #storefront .portfolio-thumb img,
+      .portfolio-card[data-cat="storefront"] .portfolio-thumb img { animation: none; }
+    }
 </style>
 </head>
 <body>
