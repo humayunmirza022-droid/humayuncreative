@@ -91,6 +91,22 @@
       .vs-play svg { width: 18px; height: 18px; }
       .vs-media { border-radius: 12px; }
     }
+
+    /* Brand Story thumbnails 3, 4, 5 (O Jergy, Wash Bag, QUUT): slow left-to-right scan.
+       Only object-position animates, so the card size does not change. */
+    .portfolio-card img[src="Brand Story/BST3.webp"],
+    .portfolio-card img[src="Brand Story/BST4.webp"],
+    .portfolio-card img[src="Brand Story/BST5.webp"] {
+      object-fit: cover;
+      object-position: 0% 50%;
+      animation: bsScanX 8s ease-in-out infinite alternate;
+    }
+    @keyframes bsScanX { from { object-position: 0% 50%; } to { object-position: 100% 50%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-card img[src="Brand Story/BST3.webp"],
+      .portfolio-card img[src="Brand Story/BST4.webp"],
+      .portfolio-card img[src="Brand Story/BST5.webp"] { animation: none; }
+    }
 </style>
   <style>
     :root {

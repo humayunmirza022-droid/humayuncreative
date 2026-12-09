@@ -365,6 +365,22 @@ nav#siteNav a{margin-left:0;padding:.7rem .9rem;width:100%;border-radius:8px}
       #storefront .portfolio-thumb img,
       .portfolio-card[data-cat="storefront"] .portfolio-thumb img { animation: none; }
     }
+
+    /* Brand Story thumbnails 3, 4, 5 (O Jergy, Wash Bag, QUUT): slow left-to-right scan.
+       Only object-position animates, so the card size does not change. */
+    .portfolio-card img[src="Brand Story/BST3.webp"],
+    .portfolio-card img[src="Brand Story/BST4.webp"],
+    .portfolio-card img[src="Brand Story/BST5.webp"] {
+      object-fit: cover;
+      object-position: 0% 50%;
+      animation: bsScanX 8s ease-in-out infinite alternate;
+    }
+    @keyframes bsScanX { from { object-position: 0% 50%; } to { object-position: 100% 50%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-card img[src="Brand Story/BST3.webp"],
+      .portfolio-card img[src="Brand Story/BST4.webp"],
+      .portfolio-card img[src="Brand Story/BST5.webp"] { animation: none; }
+    }
 </style>
 </head>
 <body>
