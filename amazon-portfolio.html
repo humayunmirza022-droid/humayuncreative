@@ -833,8 +833,8 @@ window.tryImgExt=function(imgEl){
   function sizeAt(v){const cw=viewport.clientWidth,ch=viewport.clientHeight;if(!natW||!natH||!cw||!ch)return null;const f=Math.min(cw/natW,ch/natH),fl=cw/natW,s=f+(fl-f)*(v/100);return{w:natW*s,h:natH*s}}
   function applySize(){const s=sizeAt(t);if(!s)return;img.style.width=s.w+'px';img.style.height=s.h+'px';img.classList.toggle('zoomed',t>0);cap.classList.toggle('hide',t>30);pctLabel.textContent=Math.round(t)+'%'}
   function setZoom(n,anim){t=Math.min(100,Math.max(0,n));slider.value=t;if(!anim)img.classList.add('no-transition');viewport.scrollTop=0;applySize();if(!anim)requestAnimationFrame(()=>img.classList.remove('no-transition'))}
-  const EXTS=['jpg','jpeg','png'];
-  function strip(p){const m=p.match(/^(.*)\.(jpg|jpeg|png)$/i);return m?m[1]:p}
+  const EXTS=['webp','jpg','jpeg','png'];
+  function strip(p){const m=p.match(/^(.*)\.(webp|jpg|jpeg|png)$/i);return m?m[1]:p}
   function loadImage(src){
     natW=0;natH=0;t=0;img.classList.add('no-transition');img.classList.remove('zoomed');slider.value=0;pctLabel.textContent='0%';viewport.scrollTop=0;
     const base=strip(src);let ei=0;
