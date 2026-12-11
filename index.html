@@ -3,22 +3,18 @@
 <head>
   <link rel="icon" id="thFav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='30' text-anchor='middle' fill='%23F26B1D'%3ETH%3C/text%3E%3C/svg%3E">
   <script>
-  /* Favicon animation: TH pulses between three states */
+  /* Favicon animation: "TH" stays fixed, the background color cycles */
   (function () {
-    var frames = [
-      { fill: '#F26B1D', size: 30 },
-      { fill: '#F59E0B', size: 33 },
-      { fill: '#FFFFFF', size: 30 }
-    ];
+    var colors = ['#F26B1D', '#F59E0B', '#E74C3C'];
     var i = 0;
     var link = document.getElementById('thFav');
     if (!link) return;
     setInterval(function () {
-      var f = frames[i % frames.length];
+      var bg = colors[i % colors.length];
       i++;
-      var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#121212'/><text x='32' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='" + f.size + "' text-anchor='middle' fill='" + f.fill + "'>TH</text></svg>";
+      var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='" + bg + "'/><text x='32' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='30' text-anchor='middle' fill='#FFFFFF'>TH</text></svg>";
       link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
-    }, 400);
+    }, 600);
   })();
   </script>
   <meta charset="UTF-8">
